@@ -1,27 +1,21 @@
 # Changes
 
-Added a working paste-and-generate timeline MVP for `brain-thread-recall`.
+## Added copyable timeline export
 
-## What changed
+- Added markdown and plain text export helpers in `lib/parse-thread.ts`.
+- Updated `components/timeline.tsx` with **Copy Markdown** and **Copy Plain Text** buttons.
+- Updated `app/page.tsx` to pass parsed timeline items into the timeline component.
 
-- Added a Next.js App Router scaffold so the product can run locally.
-- Added a paste input UI where users can paste an email or chat thread.
-- Added local parsing logic that extracts likely sender, timestamp, and message content.
-- Added a chronological timeline UI that sorts parsed messages by timestamp when possible.
-- Updated the README with setup instructions, environment variables, and an architecture diagram.
+## How to use
 
-## Main files
+1. Run the app as usual:
 
-- `app/page.tsx` - main page and product shell.
-- `components/thread-input.tsx` - client-side paste form and sample input helper.
-- `components/timeline.tsx` - chronological message timeline renderer.
-- `lib/parse-thread.ts` - parser for common email/chat transcript formats.
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-## How to run
+2. Paste a thread and click **Generate timeline**.
+3. Use **Copy Markdown** for notes/docs or **Copy Plain Text** for emails and lightweight sharing.
 
-```bash
-npm install
-npm run dev
-```
-
-Then open http://localhost:3000.
+The export is generated locally in the browser and uses the already-parsed timeline data; no API or external service is required.
